@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriSmart - Dashboard</title>
+    <!-- Modern Stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span class="icon">🌱</span>
+            <span class="brand-name" data-i18n="brand">AgriSmart</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#" class="nav-item active" data-target="home-section" data-i18n="nav_home">Dashboard Home</a></li>
+            <li><a href="#" class="nav-item" data-target="crop-section" data-i18n="nav_crop">Crop Recommendation</a></li>
+            <li><a href="#" class="nav-item" data-target="disease-section" data-i18n="nav_disease">Disease Detection</a></li>
+        </ul>
+        <div class="nav-controls">
+            <select id="language-toggle">
+                <option value="en">English</option>
+                <option value="ta">தமிழ்</option>
+            </select>
+            <a href="{{ url_for('logout') }}" class="btn-logout" data-i18n="logout">Logout</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="dashboard-container">
+        
+        <!-- Home Section -->
+        <section id="home-section" class="content-section active">
+            <div class="dashboard-hero">
+                <div class="dashboard-hero-content">
+                    <h1 data-i18n="welcome_title">Welcome to AgriSmart Dashboard</h1>
+                    <p data-i18n="welcome_desc">Your intelligent farming assistant. Predict soil types to find the best crops and instantly detect plant diseases using the power of AI.</p>
+                    <div class="dash-hero-buttons">
+                        <button class="btn-primary" onclick="document.querySelector('[data-target=\'crop-section\']').click()" data-i18n="btn_try_crop">Soil Analysis</button>
+                        <button class="btn-outline-light" onclick="document.querySelector('[data-target=\'disease-section\']').click()" data-i18n="btn_try_disease">Scan a Leaf</button>
+                    </div>
+                </div>
+                <div class="dashboard-hero-image">
+                    🚜
+                </div>
+            </div>
+        </section>
+
+        <!-- Crop Recommendation Section -->
+        <section id="crop-section" class="content-section">
+            <div class="section-intro">
+                <h2 data-i18n="crop_heading" style="text-align: center;">Soil Analysis & Crop Recommendation</h2>
+                <p data-i18n="crop_desc" style="text-align: center;">Upload a picture of your soil to receive AI-powered crop recommendations tailored to your land.</p>
+            </div>
+            
+            <div class="module-card">
+                <div class="upload-area">
+                    <input type="file" id="soil-image" accept="image/*" class="file-input">
+                    <label for="soil-image" class="file-label">
+                        <div class="upload-placeholder">
+                            <span class="upload-icon">🏞️</span>
+                            <span class="upload-text" data-i18n="upload_soil_text">Click or Drag Soil Image Here</span>
+                            <span class="upload-hint">Supported formats: JPG, PNG</span>
+                        </div>
+                        <img id="soil-preview" class="image-preview" src="" alt="Soil Preview">
+                    </label>
+                </div>
+                
+                <div class="action-buttons">
+                    <button id="btn-predict-crop" class="btn-primary btn-block" disabled data-i18n="btn_analyze_soil">✨ Analyze Soil</button>
+                    <button id="btn-reset-crop" class="btn-secondary hidden" data-i18n="btn_reset">Reset</button>
+                </div>
+
+                <!-- Crop Result Loading -->
+                <div id="crop-loading" class="loading hidden">
+                    <div class="spinner"></div>
+                    <p data-i18n="analyzing" style="font-weight: 600;">Analyzing your soil using AI...</p>
+                </div>
+
+                <!-- Crop Results -->
+                <div id="crop-results" class="results-card hidden">
+                    <div class="result-header">
+                        <div>
+                            <h3 data-i18n="res_soil_type" style="font-size: 1.1rem; color: var(--text-secondary);">Soil Type Detected</h3>
+                            <div class="result-highlight"><span id="res-soil-type"></span></div>
+                        </div>
+                        <div class="confidence-badge">
+                            <span data-i18n="confidence">Confidence:</span>
+                            <span id="crop-confidence-text" class="conf-val"></span>
+                        </div>
+                    </div>
+
+                    <div class="info-cards-grid">
+                        <div class="info-block success-block">
+                            <h4 data-i18n="res_suitable_crops">🌱 Suitable Crops Found</h4>
+                            <ul id="res-crops-list" class="tags-list"></ul>
+                        </div>
+
+                        <div class="info-block">
+                            <h4 data-i18n="res_harvesting">🚜 Harvesting Procedure</h4>
+                            <p id="res-harvesting-proc" class="pre-line"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Disease Detection Section -->
+        <section id="disease-section" class="content-section">
+            <div class="section-intro">
+                <h2 data-i18n="disease_heading" style="text-align: center;">Plant Disease Detection</h2>
+                <p data-i18n="disease_desc" style="text-align: center;">Upload an image of a plant leaf to identify diseases and get eco-friendly remedies.</p>
+            </div>
+
+            <div class="module-card">
+                <div class="upload-area">
+                    <input type="file" id="leaf-image" accept="image/*" class="file-input">
+                    <label for="leaf-image" class="file-label">
+                        <div class="upload-placeholder">
+                            <span class="upload-icon">🍃</span>
+                            <span class="upload-text" data-i18n="upload_leaf_text">Click or Drag Leaf Image Here</span>
+                            <span class="upload-hint">Ensure the leaf is clearly visible in the photo.</span>
+                        </div>
+                        <img id="leaf-preview" class="image-preview" src="" alt="Leaf Preview">
+                    </label>
+                </div>
+                
+                <div class="action-buttons">
+                    <button id="btn-predict-disease" class="btn-primary btn-block" disabled data-i18n="btn_analyze_leaf">✨ Analyze Leaf</button>
+                    <button id="btn-reset-disease" class="btn-secondary hidden" data-i18n="btn_reset">Reset</button>
+                </div>
+
+                <!-- Disease Result Loading -->
+                <div id="disease-loading" class="loading hidden">
+                    <div class="spinner"></div>
+                    <p data-i18n="analyzing" style="font-weight: 600;">Scanning leaf for diseases...</p>
+                </div>
+
+                <!-- Disease Results -->
+                <div id="disease-results" class="results-card hidden">
+                    <div class="result-header">
+                        <div>
+                            <h3 data-i18n="res_disease_name" style="font-size: 1.1rem; color: var(--text-secondary);">Disease Detected</h3>
+                            <div class="result-highlight"><span id="res-disease-name" class="alert-text"></span></div>
+                        </div>
+                        <div class="confidence-badge">
+                            <span data-i18n="confidence">Confidence:</span>
+                            <span id="disease-confidence-text" class="conf-val"></span>
+                        </div>
+                    </div>
+
+                    <div class="info-cards-grid">
+                        <div class="info-block success-block">
+                            <h4 data-i18n="res_remedies">🌿 Natural Remedies</h4>
+                            <ul id="res-remedies-list" class="remedies-list"></ul>
+                        </div>
+
+                        <div class="info-block success-block">
+                            <h4 data-i18n="res_fertilizers">🌾 Organic Fertilizers</h4>
+                            <div id="res-fertilizers-list" class="fertilizers-list"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

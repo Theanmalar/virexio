@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriSmart - AI For Agriculture</title>
+    <!-- Use new stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="{{ url_for('index') }}" class="nav-brand">
+            <span class="icon">🌱</span>
+            <span>AgriSmart</span>
+        </a>
+        <div class="nav-controls">
+            <a href="{{ url_for('login') }}" class="btn-secondary">Sign In</a>
+            <a href="{{ url_for('register') }}" class="btn-primary">Register</a>
+        </div>
+    </nav>
+
+    <div class="home-hero">
+        <div class="hero-content">
+            <h1>The Future of <br><span class="gradient-text">Greener Farming.</span></h1>
+            <p>Empower your agriculture with AI. Instantly identify plant diseases and discover the perfect crops for your soil with our intelligent recommendation engine.</p>
+            <div class="hero-auth-buttons">
+                <a href="{{ url_for('register') }}" class="btn-primary">Get Started Free</a>
+                <a href="{{ url_for('login') }}" class="btn-outline-light">Enter Dashboard</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="features-section">
+        <div class="section-header">
+            <h2>Why Choose AgriSmart?</h2>
+            <p>Our intelligent systems are designed to maximize your yield while protecting the environment.</p>
+        </div>
+        
+        <div class="features-grid">
+            <div class="feature-card glass-panel">
+                <div class="feature-icon-wrapper">
+                    <span class="feature-icon">🔍</span>
+                </div>
+                <h3>Disease Detection</h3>
+                <p>Upload a leaf picture and our AI system will instantly detect diseases and recommend eco-friendly, natural fertilizers.</p>
+            </div>
+            
+            <div class="feature-card glass-panel">
+                <div class="feature-icon-wrapper">
+                    <span class="feature-icon">🌿</span>
+                </div>
+                <h3>Crop Recommendation</h3>
+                <p>Unsure what to plant? Analyze your soil type and receive a curated list of suitable crops and harvesting tips.</p>
+            </div>
+            
+            <div class="feature-card glass-panel">
+                <div class="feature-icon-wrapper">
+                    <span class="feature-icon">🌍</span>
+                </div>
+                <h3>Bilingual Support</h3>
+                <p>Built for the local farmer. AgriSmart seamlessly integrates English and Tamil translations directly into the AI results.</p>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

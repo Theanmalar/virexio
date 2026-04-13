@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriSmart - Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="auth-body">
+    <div class="auth-wrapper">
+        <div class="auth-card">
+            <div class="auth-icon">
+                🌿
+            </div>
+            <h1>Welcome Back</h1>
+            <p class="subtitle">AI-Based Plant Disease Detection & Crop Recommendation</p>
+            
+            {% if error %}
+            <div class="alert-msg alert-error">
+                {{ error }}
+            </div>
+            {% endif %}
+            
+            {% if request.args.get('registered') %}
+            <div class="alert-msg alert-success">
+                Registration successful! Please sign in.
+            </div>
+            {% endif %}
+
+            <form action="{{ url_for('login') }}" method="POST">
+                <div class="input-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" placeholder="Enter your username" required>
+                </div>
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                </div>
+                <button type="submit" class="btn-primary btn-block">Sign In</button>
+            </form>
+            <div class="auth-footer">
+                <p>New to AgriSmart? <a href="{{ url_for('register') }}">Create an account</a>.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
